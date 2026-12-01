@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MachineProfileDialog</class>
+ <widget class="QDialog" name="MachineProfileDialog">
+  <property name="windowTitle">
+   <string>Machine Profile</string>
+  </property>
+  <layout class="QVBoxLayout" name="profileLayout">
+   <item>
+    <layout class="QHBoxLayout" name="profileSelectLayout">
+     <item>
+      <widget class="QLabel" name="profileLabel">
+       <property name="text">
+        <string>&amp;Profile:</string>
+       </property>
+       <property name="buddy">
+        <cstring>profileCombo</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="profileCombo">
+       <property name="editable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="profileSelectSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="fillFromSettingsButton">
+       <property name="toolTip">
+        <string>Paste the output of $$ from Candle's console to fill these limits</string>
+       </property>
+       <property name="text">
+        <string>&amp;Fill from $$ Output…</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QGridLayout" name="groupGrid">
+     <item row="0" column="0">
+      <widget class="QGroupBox" name="travelGroup">
+       <property name="title">
+        <string>Travel from work zero</string>
+       </property>
+       <layout class="QFormLayout" name="travelForm">
+        <item row="0" column="0">
+         <widget class="QLabel" name="travelXLabel">
+          <property name="text">
+           <string>&amp;X:</string>
+          </property>
+          <property name="buddy">
+           <cstring>travelXSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QDoubleSpinBox" name="travelXSpin">
+          <property name="suffix">
+           <string> mm</string>
+          </property>
+          <property name="decimals">
+           <number>3</number>
+          </property>
+          <property name="maximum">
+           <double>10000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="travelYLabel">
+          <property name="text">
+           <string>&amp;Y:</string>
+          </property>
+          <property name="buddy">
+           <cstring>travelYSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QDoubleSpinBox" name="travelYSpin">
+          <property name="suffix">
+           <string> mm</string>
+          </property>
+          <property name="decimals">
+           <number>3</number>
+          </property>
+          <property name="maximum">
+           <double>10000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="travelZLabel">
+          <property name="text">
+           <string>&amp;Z:</string>
+          </property>
+          <property name="buddy">
+           <cstring>travelZSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QDoubleSpinBox" name="travelZSpin">
+          <property name="suffix">
+           <string> mm</string>
+          </property>
+          <property name="decimals">
+           <number>3</number>
+          </property>
+          <property name="maximum">
+           <double>1000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QGroupBox" name="motionGroup">
+       <property name="title">
+        <string>Motion limits</string>
+       </property>
+       <layout class="QFormLayout" name="motionForm">
+        <item row="0" column="0">
+         <widget class="QLabel" name="maxFeedXyLabel">
+          <property name="text">
+           <string>Max feed X / Y:</string>
+          </property>
+          <property name="buddy">
+           <cstring>maxFeedXySpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QSpinBox" name="maxFeedXySpin">
+          <property name="suffix">
+           <string> mm/min</string>
+          </property>
+          <property name="maximum">
+           <number>100000</number>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="maxFeedZLabel">
+          <property name="text">
+           <string>Max feed Z:</string>
+          </property>
+          <property name="buddy">
+           <cstring>maxFeedZSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QSpinBox" name="maxFeedZSpin">
+          <property name="suffix">
+           <string> mm/min</string>
+          </property>
+          <property name="maximum">
+           <number>100000</number>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="accelerationLabel">
+          <property name="text">
+           <string>&amp;Acceleration:</string>
+          </property>
+          <property name="buddy">
+           <cstring>accelerationSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QDoubleSpinBox" name="accelerationSpin">
+          <property name="toolTip">
+           <string>Used only for the run-time estimate</string>
+          </property>
+          <property name="suffix">
+           <string> mm/s²</string>
+          </property>
+          <property name="decimals">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <double>10000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QGroupBox" name="spindleGroup">
+       <property name="title">
+        <string>Spindle</string>
+       </property>
+       <layout class="QFormLayout" name="spindleForm">
+        <item row="0" column="0">
+         <widget class="QLabel" name="maxSLabel">
+          <property name="text">
+           <string>Max &amp;S value:</string>
+          </property>
+          <property name="buddy">
+           <cstring>maxSSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QSpinBox" name="maxSSpin">
+          <property name="maximum">
+           <number>100000</number>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="rpmAtMaxLabel">
+          <property name="text">
+           <string>&amp;rpm at max S:</string>
+          </property>
+          <property name="buddy">
+           <cstring>rpmAtMaxSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QSpinBox" name="rpmAtMaxSpin">
+          <property name="suffix">
+           <string> rpm</string>
+          </property>
+          <property name="maximum">
+           <number>100000</number>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="emitsCaption">
+          <property name="text">
+           <string>Emits:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="emitsValue"/>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QGroupBox" name="outputGroup">
+       <property name="title">
+        <string>G-code output</string>
+       </property>
+       <layout class="QFormLayout" name="outputForm">
+        <item row="0" column="0">
+         <widget class="QLabel" name="decimalsLabel">
+          <property name="text">
+           <string>&amp;Decimals:</string>
+          </property>
+          <property name="buddy">
+           <cstring>decimalsSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QSpinBox" name="decimalsSpin">
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>6</number>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="safeZLabel">
+          <property name="text">
+           <string>Safe &amp;Z:</string>
+          </property>
+          <property name="buddy">
+           <cstring>safeZSpin</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QDoubleSpinBox" name="safeZSpin">
+          <property name="suffix">
+           <string> mm</string>
+          </property>
+          <property name="decimals">
+           <number>3</number>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="toolChangeLabel">
+          <property name="text">
+           <string>&amp;Tool change:</string>
+          </property>
+          <property name="buddy">
+           <cstring>toolChangeCombo</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QComboBox" name="toolChangeCombo">
+          <item>
+           <property name="text">
+            <string>One file per tool</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Single file with M0 pauses</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QCheckBox" name="allowArcsCheck">
+          <property name="text">
+           <string>Allow G2/G3 &amp;arcs</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="scopeNote">
+     <property name="text">
+      <string>These limits only shape the G-code BlockCarve writes. Machine settings and calibration stay in Candle.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>MachineProfileDialog</receiver>
+   <slot>accept()</slot>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>MachineProfileDialog</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

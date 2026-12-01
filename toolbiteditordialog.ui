@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ToolBitEditorDialog</class>
+ <widget class="QDialog" name="ToolBitEditorDialog">
+  <property name="windowTitle">
+   <string>Tool Bit Editor</string>
+  </property>
+  <layout class="QVBoxLayout" name="editorLayout">
+   <item>
+    <layout class="QGridLayout" name="identityGrid">
+     <item row="0" column="0">
+      <widget class="QLabel" name="numberLabel">
+       <property name="text">
+        <string>N&amp;umber:</string>
+       </property>
+       <property name="buddy">
+        <cstring>numberSpin</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QSpinBox" name="numberSpin">
+       <property name="minimum">
+        <number>1</number>
+       </property>
+       <property name="maximum">
+        <number>99</number>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QLabel" name="shapeLabel">
+       <property name="text">
+        <string>S&amp;hape:</string>
+       </property>
+       <property name="buddy">
+        <cstring>shapeCombo</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="QComboBox" name="shapeCombo">
+       <item>
+        <property name="text">
+         <string>V-bit</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Flat end mill</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Ball end mill</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="nameLabel">
+       <property name="text">
+        <string>&amp;Name:</string>
+       </property>
+       <property name="buddy">
+        <cstring>nameEdit</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLineEdit" name="nameEdit"/>
+     </item>
+     <item row="1" column="2">
+      <widget class="QLabel" name="materialLabel">
+       <property name="text">
+        <string>&amp;Material:</string>
+       </property>
+       <property name="buddy">
+        <cstring>materialCombo</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="3">
+      <widget class="QComboBox" name="materialCombo">
+       <item>
+        <property name="text">
+         <string>Carbide</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>HSS</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bodyLayout">
+     <item>
+      <widget class="QGroupBox" name="shapeGroup">
+       <property name="title">
+        <string>Shape</string>
+       </property>
+       <layout class="QVBoxLayout" name="shapeGroupLayout">
+        <item>
+         <widget class="ToolSchematicWidget" name="schematic" native="true">
+          <property name="toolTip">
+           <string>Schematic of the selected tool shape with its dimensions</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="parametersLayout">
+       <item>
+        <widget class="QGroupBox" name="geometryGroup">
+         <property name="title">
+          <string>Geometry</string>
+         </property>
+         <layout class="QFormLayout" name="geometryForm">
+          <item row="0" column="0">
+           <widget class="QLabel" name="diameterLabel">
+            <property name="text">
+             <string>Cutting &amp;diameter D:</string>
+            </property>
+            <property name="buddy">
+             <cstring>diameterSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QDoubleSpinBox" name="diameterSpin">
+            <property name="suffix">
+             <string> mm</string>
+            </property>
+            <property name="decimals">
+             <number>3</number>
+            </property>
+            <property name="maximum">
+             <double>50.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="angleLabel">
+            <property name="text">
+             <string>Included &amp;angle α:</string>
+            </property>
+            <property name="buddy">
+             <cstring>angleSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QDoubleSpinBox" name="angleSpin">
+            <property name="suffix">
+             <string>°</string>
+            </property>
+            <property name="decimals">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <double>179.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="tipLabel">
+            <property name="text">
+             <string>&amp;Tip diameter d:</string>
+            </property>
+            <property name="buddy">
+             <cstring>tipSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="tipSpin">
+            <property name="suffix">
+             <string> mm</string>
+            </property>
+            <property name="decimals">
+             <number>3</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="shankLabel">
+            <property name="text">
+             <string>S&amp;hank diameter:</string>
+            </property>
+            <property name="buddy">
+             <cstring>shankSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QDoubleSpinBox" name="shankSpin">
+            <property name="suffix">
+             <string> mm</string>
+            </property>
+            <property name="decimals">
+             <number>3</number>
+            </property>
+            <property name="maximum">
+             <double>20.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="lengthLabel">
+            <property name="text">
+             <string>Overall &amp;length:</string>
+            </property>
+            <property name="buddy">
+             <cstring>lengthSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QDoubleSpinBox" name="lengthSpin">
+            <property name="suffix">
+             <string> mm</string>
+            </property>
+            <property name="decimals">
+             <number>3</number>
+            </property>
+            <property name="maximum">
+             <double>200.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="maxDepthCaption">
+            <property name="text">
+             <string>Max V depth:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QLabel" name="maxDepthValue">
+            <property name="toolTip">
+             <string>(D − d) / (2 tan(α/2))</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="cuttingGroup">
+         <property name="title">
+          <string>Default cutting data</string>
+         </property>
+         <layout class="QFormLayout" name="cuttingForm">
+          <item row="0" column="0">
+           <widget class="QLabel" name="rpmLabel">
+            <property name="text">
+             <string>Spindle &amp;speed:</string>
+            </property>
+            <property name="buddy">
+             <cstring>rpmSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <layout class="QHBoxLayout" name="rpmLayout">
+            <item>
+             <widget class="QSpinBox" name="rpmSpin">
+              <property name="suffix">
+               <string> rpm</string>
+              </property>
+              <property name="maximum">
+               <number>100000</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="emitsValue"/>
+            </item>
+           </layout>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="directionLabel">
+            <property name="text">
+             <string>Spindle di&amp;rection:</string>
+            </property>
+            <property name="buddy">
+             <cstring>directionCombo</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="directionCombo">
+            <item>
+             <property name="text">
+              <string>Clockwise (M3)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Counter-clockwise (M4)</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="feedXyLabel">
+            <property name="text">
+             <string>Feed &amp;XY:</string>
+            </property>
+            <property name="buddy">
+             <cstring>feedXySpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <layout class="QHBoxLayout" name="feedXyLayout">
+            <item>
+             <widget class="QSpinBox" name="feedXySpin">
+              <property name="suffix">
+               <string> mm/min</string>
+              </property>
+              <property name="maximum">
+               <number>100000</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="feedXyCap"/>
+            </item>
+           </layout>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="plungeLabel">
+            <property name="text">
+             <string>&amp;Plunge Z:</string>
+            </property>
+            <property name="buddy">
+             <cstring>plungeSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <layout class="QHBoxLayout" name="plungeLayout">
+            <item>
+             <widget class="QSpinBox" name="plungeSpin">
+              <property name="suffix">
+               <string> mm/min</string>
+              </property>
+              <property name="maximum">
+               <number>100000</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="plungeCap"/>
+            </item>
+           </layout>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="stepDownLabel">
+            <property name="text">
+             <string>Step d&amp;own:</string>
+            </property>
+            <property name="buddy">
+             <cstring>stepDownSpin</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QDoubleSpinBox" name="stepDownSpin">
+            <property name="suffix">
+             <string> mm</string>
+            </property>
+            <property name="decimals">
+             <number>3</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ToolSchematicWidget</class>
+   <extends>QWidget</extends>
+   <header>toolschematicwidget.h</header>
+   <container>0</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>ToolBitEditorDialog</receiver>
+   <slot>accept()</slot>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>ToolBitEditorDialog</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>
